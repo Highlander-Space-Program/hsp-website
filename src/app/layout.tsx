@@ -7,7 +7,7 @@ import { ReactQueryClientProvider } from "@/utils/react-query";
 export const metadata = {
   title: "Highlander Space Program | UC Riverside Rocketry",
   description:
-    "Explore UC Riverside’s Highlander Space Program, our student-built liquid rockets, engineering teams, and opportunities to get involved.",
+    "Explore UC Riverside's Highlander Space Program, our student-built liquid rockets, engineering teams, and opportunities to get involved.",
 };
 
 type LayoutProps = {
