@@ -101,7 +101,7 @@ export default function EventsPage() {
 
         <div className={styles.teamPhoto}>
           <Image
-            src="/images/events/team.jpg"
+            src="/images/events/team.webp"
             alt="HSP members at an outreach booth"
             fill
             sizes="(max-width: 700px) 100vw, 30vw"

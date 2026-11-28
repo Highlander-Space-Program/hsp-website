@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 const images = {
-  logo: "/images/events/hsp_logo.jpg",
-  team: "/images/events/team.jpg",
-  workshop: "/images/events/lookingout.jpg",
-  mascot: "/images/events/scotty_orange.jpg",
+  logo: "/images/events/hsp_logo.webp",
+  team: "/images/events/team.webp",
+  workshop: "/images/events/lookingout.webp",
+  mascot: "/images/events/scotty_orange.webp",
   pattern: "",
 };
 
@@ -60,7 +60,7 @@ export default function EventsPage() {
           className="relative block h-[70px] w-[220px] shrink-0"
         >
           <Image
-            src="/images/events/hsp_logo.jpg"
+            src="/images/events/hsp_logo.webp"
             alt="Highlander Space Program"
             fill
             sizes="220px"
@@ -196,7 +196,7 @@ export default function EventsPage() {
           className="relative block h-[145px] w-[300px] max-w-full justify-self-center lg:justify-self-start"
         >
           <Image
-            src="/images/events/hsp_logo.jpg"
+            src="/images/events/hsp_logo.webp"
             alt="Highlander Space Program"
             fill
             sizes="300px"
