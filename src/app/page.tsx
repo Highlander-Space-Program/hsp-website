@@ -1,12 +1,23 @@
-import type { Metadata } from "next";
-import EventsPage from "./eventpage";
+import HomeHero from "@/components/home/HomeHero";
+import HomeAbout from "@/components/home/HomeAbout";
+import HomeFundraiser from "@/components/home/HomeFundraiser";
+import HomeProjects from "@/components/home/HomeProjects";
+import HomeTeams from "@/components/home/HomeTeams";
+import HomeOutreach from "@/components/home/HomeOutreach";
+import HomeEvents from "@/components/home/HomeEvents";
+import HomeSponsors from "@/components/home/HomeSponsors";
 
-export const metadata: Metadata = {
-  title: "Events | Highlander Space Program",
-  description:
-    "Explore Highlander Space Program outreach, recruitment, and upcoming events.",
-};
-
-export default function Page() {
-  return <EventsPage />;
+export default function Home() {
+  return (
+    <>
+      <HomeHero />
+      <HomeFundraiser />
+      <HomeAbout />
+      <HomeProjects />
+      <HomeTeams />
+      <HomeOutreach />
+      <HomeEvents />
+      <HomeSponsors />
+    </>
+  );
 }
