@@ -25,11 +25,14 @@ This project is built using [Next.js](https://nextjs.org), a React framework. Ne
 
 ## Environment Variables
 
-The following environment variables are required and must be stored in an `.env` file:
+The following environment variables are optional and can be stored in an `.env` file:
 
 ```env
-N/A
+# Google Apps Script web app URL (ends in /exec) that saves newsletter signups
+NEXT_PUBLIC_NEWSLETTER_URL=
 ```
+
+The newsletter popup stays hidden on the live site until this is set. For the live site, add it as a GitHub Actions secret with the same name.
 
 ## Commands
 
