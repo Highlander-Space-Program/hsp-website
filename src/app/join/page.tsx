@@ -34,7 +34,7 @@ export default function Page() {
       </section>
       <div className="relative max-sm:aspect-square">
         <Image
-          src="/images/joinus/IMG_1231 (1).webp"
+          src="/images/joinus/join-members.webp"
           alt="Three HSP members with their arms around each other on campus."
           fill
           priority
@@ -54,7 +54,7 @@ export default function Page() {
       </div>
       <div className="relative max-sm:aspect-[4/1]">
         <Image
-          src="/images/joinus/oddgrid-4821-16x9 (3).png"
+          src="/images/joinus/oddgrid.webp"
           alt=""
           fill
           sizes="(max-width: 639px) 100vw, 50vw"
