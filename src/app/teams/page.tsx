@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ContourLines from "@/components/ContourLines";
 import { teamGroups } from "@/data/teams";
 
 export const metadata: Metadata = {
@@ -91,20 +92,21 @@ export default function Page() {
         aria-labelledby="teams-title"
         className="relative isolate grid grid-cols-2 overflow-hidden max-sm:grid-cols-1"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/brand/about-topography-light.webp')] bg-cover bg-center opacity-60"
-        />
-        <div className="min-h-[33vw] px-[5%] pt-[3%] max-sm:min-h-48 max-sm:px-5 max-sm:py-8">
-          <h1
-            id="teams-title"
-            className="text-[clamp(48px,6.6vw,100px)] leading-none font-bold tracking-[-0.055em]"
-          >
-            TEAMS
-          </h1>
-          <p className="mt-[4%] text-[clamp(17px,2.3vw,35px)] leading-tight font-bold tracking-[-0.045em]">
-            Meet the teams that make up HSP.
-          </p>
+        <div className="flex min-h-[33vw] flex-col pt-[3%] max-sm:min-h-48 max-sm:pt-8">
+          <div className="px-[5%] max-sm:px-5">
+            <h1
+              id="teams-title"
+              className="text-[clamp(48px,6.6vw,100px)] leading-none font-bold tracking-[-0.055em]"
+            >
+              TEAMS
+            </h1>
+            <p className="mt-[4%] text-[clamp(17px,2.3vw,35px)] leading-tight font-bold tracking-[-0.045em]">
+              Meet the teams that make up HSP.
+            </p>
+          </div>
+          <div className="relative mt-3 min-h-16 flex-1">
+            <ContourLines className="bottom-0 h-full max-h-[14vw] max-sm:max-h-[28vw]" />
+          </div>
         </div>
         <div className="relative aspect-[3/2]">
           <Image
@@ -138,8 +140,11 @@ export default function Page() {
             </a>
           ))}
         </nav>
-        <div className="flex items-end px-[8%] pb-[5%] max-sm:px-5 max-sm:py-8">
-          <p className="max-w-[590px] text-[clamp(20px,2.3vw,35px)] leading-[1.12] font-bold tracking-[-0.04em]">
+        <div className="flex flex-col pb-[5%] max-sm:pb-8">
+          <div className="relative mb-4 min-h-16 flex-1 max-sm:min-h-[27vw]">
+            <ContourLines className="top-0 h-full max-h-[13vw] rotate-180 max-sm:max-h-[27vw]" />
+          </div>
+          <p className="mx-[8%] max-w-[590px] text-[clamp(20px,2.3vw,35px)] leading-[1.12] font-bold tracking-[-0.04em] max-sm:mx-5">
             Rocketry is a team sport. Our teams design, build, integrate, and
             fly our vehicles.
           </p>

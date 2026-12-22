@@ -26,7 +26,10 @@ export default function RootLayout({ children }: LayoutProps) {
           <InitialPageLoad>
             <NewsletterPopup />
           </InitialPageLoad>
-          <div id="site-content" className="w-full min-w-0">
+          <div
+            id="site-content"
+            className="flex min-h-dvh w-full min-w-0 flex-col"
+          >
             <a
               className="bg-hsp-cream text-hsp-charcoal fixed top-[-100px] left-5 z-100 p-3 focus:top-3"
               href="#main-content"
@@ -34,7 +37,11 @@ export default function RootLayout({ children }: LayoutProps) {
               Skip to content
             </a>
             <SiteHeader />
-            <main id="main-content" tabIndex={-1}>
+            <main
+              id="main-content"
+              className="flex grow flex-col"
+              tabIndex={-1}
+            >
               {children}
             </main>
             <SiteFooter />
