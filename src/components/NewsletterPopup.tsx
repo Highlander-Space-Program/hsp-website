@@ -29,32 +29,26 @@ const rememberPopup = () => {
 };
 
 export default function NewsletterPopup() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const pressedBackdrop = useRef(false);
+  const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!enabled || hasSeenPopup()) return;
 
-    const timer = window.setTimeout(() => {
-      dialogRef.current?.showModal();
-      // Start at the heading so phones do not open the keyboard right away.
-      headingRef.current?.focus();
-    }, openDelay);
+    const timer = window.setTimeout(() => setOpen(true), openDelay);
     return () => window.clearTimeout(timer);
   }, []);
 
+  // The form is gone after signup, so move focus to the confirmation.
   useEffect(() => {
     if (status === "done") headingRef.current?.focus();
   }, [status]);
 
-  // Remember right away because the browser can deliver onClose late. onClose
-  // still covers the Escape key.
   const closePopup = () => {
     rememberPopup();
-    dialogRef.current?.close();
+    setOpen(false);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -87,94 +81,84 @@ export default function NewsletterPopup() {
     setStatus("idle");
   };
 
-  if (!enabled) return null;
+  if (!open) return null;
 
   return (
-    <dialog
-      ref={dialogRef}
+    <aside
       aria-labelledby="newsletter-heading"
-      onClose={rememberPopup}
-      // The content fills the dialog, so a direct hit is on the backdrop. Check
-      // the press too, so dragging out of the email field does not close it.
-      onPointerDown={(event) => {
-        pressedBackdrop.current = event.target === event.currentTarget;
+      onKeyDown={(event) => {
+        if (event.key === "Escape") closePopup();
       }}
-      onClick={(event) => {
-        if (pressedBackdrop.current && event.target === event.currentTarget)
-          closePopup();
-      }}
-      className="bg-hsp-cream text-hsp-charcoal backdrop:bg-hsp-charcoal/80 m-auto w-[calc(100%-40px)] max-w-2xl"
+      className="bg-hsp-cream text-hsp-charcoal fixed right-5 bottom-5 isolate z-50 w-[calc(100%-40px)] max-w-md overflow-hidden py-6 pr-6 pl-9 shadow-[0_6px_24px_var(--color-hsp-shadow)]"
     >
-      <div className="relative isolate overflow-hidden py-10 pr-[8%] pl-[10%] max-[641px]:py-8 max-[641px]:pr-6 max-[641px]:pl-9">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[22%] bg-[url('/images/brand/riverside-topography.webp')] bg-[length:auto_180%] bg-left bg-no-repeat opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="before:bg-hsp-orange absolute inset-y-0 left-0 w-[2.5%] bg-[linear-gradient(var(--color-hsp-slate)_0_20%,var(--color-hsp-blue)_20%_50%,var(--color-hsp-silver)_50%_66%,var(--color-hsp-gray)_66%_82%,var(--color-hsp-green)_82%)] before:absolute before:top-[17%] before:-left-full before:aspect-square before:w-[230%] before:rounded-r-full before:content-['']"
-        />
-        <button
-          type="button"
-          aria-label="Close newsletter signup"
-          className="absolute top-3 right-3 cursor-pointer p-2.5"
-          onClick={closePopup}
-        >
-          <X aria-hidden="true" />
-        </button>
-        <h2
-          ref={headingRef}
-          id="newsletter-heading"
-          tabIndex={-1}
-          className="mr-10 mb-2 text-[length:clamp(30px,_4vw,_44px)] leading-none font-bold tracking-[-0.065em] uppercase outline-none"
-        >
-          {status === "done" ? "You’re on the list" : "Join our newsletter"}
-        </h2>
-        <p className="text-[length:clamp(17px,_1.96vw,_21px)] leading-[1.2] font-bold tracking-[-0.045em]">
-          {status === "done"
-            ? "Thanks for signing up. Look for our next quarterly update in your inbox."
-            : "Get launch updates, events and team news every quarter."}
-        </p>
-        {status !== "done" && (
-          <form onSubmit={handleSubmit} className="mt-7">
-            <div className="flex gap-3 max-[641px]:flex-col">
-              <input
-                type="email"
-                name="email"
-                required
-                maxLength={254}
-                autoComplete="email"
-                aria-label="Email address"
-                aria-describedby="newsletter-note"
-                placeholder="scotty@ucr.edu"
-                className="border-hsp-charcoal placeholder:text-hsp-gray focus-visible:outline-hsp-orange min-w-0 flex-1 border-2 px-4 py-3 text-[length:17px] focus-visible:outline-[3px] focus-visible:outline-offset-2"
-              />
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="bg-hsp-charcoal text-hsp-cream min-w-32 cursor-pointer rounded-[50px] px-6 py-3 text-[length:20px] leading-none font-bold uppercase shadow-[0_3px_3px_var(--color-hsp-shadow)] disabled:cursor-default disabled:opacity-60"
-              >
-                {status === "sending" ? "Joining" : "Join"}
-              </button>
-            </div>
-            {/* Bots fill in this hidden field. The script ignores them. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[22%] bg-[url('/images/brand/riverside-topography.webp')] bg-[length:auto_180%] bg-left bg-no-repeat opacity-40"
+      />
+      <div
+        aria-hidden="true"
+        className="before:bg-hsp-orange absolute inset-y-0 left-0 w-[2.5%] bg-[linear-gradient(var(--color-hsp-slate)_0_20%,var(--color-hsp-blue)_20%_50%,var(--color-hsp-silver)_50%_66%,var(--color-hsp-gray)_66%_82%,var(--color-hsp-green)_82%)] before:absolute before:top-[17%] before:-left-full before:aspect-square before:w-[230%] before:rounded-r-full before:content-['']"
+      />
+      <button
+        type="button"
+        aria-label="Close newsletter signup"
+        className="absolute top-2 right-2 cursor-pointer p-2.5"
+        onClick={closePopup}
+      >
+        <X aria-hidden="true" />
+      </button>
+      <h2
+        ref={headingRef}
+        id="newsletter-heading"
+        tabIndex={-1}
+        className="mr-8 mb-2 text-[length:clamp(24px,_7vw,_30px)] leading-none font-bold tracking-[-0.065em] uppercase outline-none"
+      >
+        {status === "done" ? "You’re on the list" : "Join our newsletter"}
+      </h2>
+      <p className="text-[length:17px] leading-[1.2] font-bold tracking-[-0.045em]">
+        {status === "done"
+          ? "Thanks for signing up. Look for our next quarterly update in your inbox."
+          : "Get launch updates, events and team news every quarter."}
+      </p>
+      {status !== "done" && (
+        <form onSubmit={handleSubmit} className="mt-4">
+          <div className="flex gap-2">
             <input
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              className="hidden"
+              type="email"
+              name="email"
+              required
+              maxLength={254}
+              autoComplete="email"
+              aria-label="Email address"
+              aria-describedby="newsletter-note"
+              placeholder="scotty@ucr.edu"
+              className="border-hsp-charcoal placeholder:text-hsp-gray focus-visible:outline-hsp-orange min-w-0 flex-1 border-2 px-3 py-2 text-[length:16px] focus-visible:outline-[3px] focus-visible:outline-offset-2"
             />
-            <p id="newsletter-note" className="mt-3 text-sm">
-              No spam, just four emails a year.
-            </p>
-            <p role="alert" className="text-sm font-bold">
-              {error}
-            </p>
-          </form>
-        )}
-      </div>
-    </dialog>
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="bg-hsp-charcoal text-hsp-cream cursor-pointer rounded-[50px] px-5 py-3 text-[length:16px] leading-none font-bold uppercase shadow-[0_3px_3px_var(--color-hsp-shadow)] disabled:cursor-default disabled:opacity-60"
+            >
+              {status === "sending" ? "Joining" : "Join"}
+            </button>
+          </div>
+          {/* Bots fill in this hidden field. The script ignores them. */}
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+          <p id="newsletter-note" className="mt-2 text-sm">
+            No spam, just four emails a year.
+          </p>
+          <p role="alert" className="text-sm font-bold">
+            {error}
+          </p>
+        </form>
+      )}
+    </aside>
   );
 }
