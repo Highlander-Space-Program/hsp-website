@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import LoadingIndicator from "./LoadingIndicator";
 
-export default function InitialPageLoad() {
+// Children mount only after the loading screen clears.
+export default function InitialPageLoad({
+  children,
+}: {
+  children?: ReactNode;
+}) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -47,7 +53,7 @@ export default function InitialPageLoad() {
     };
   }, [loading]);
 
-  if (!loading) return null;
+  if (!loading) return children;
 
   return (
     <details
