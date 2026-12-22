@@ -1,5 +1,6 @@
 import LinkArrow from "@/components/LinkArrow";
 import Image from "next/image";
+import Link from "next/link";
 import { teams, teamGallery } from "@/data/home";
 
 export default function HomeTeams() {
@@ -24,7 +25,7 @@ export default function HomeTeams() {
       </p>
       <div className="grid grid-cols-5 gap-[1.4%] max-[641px]:grid-cols-2 max-[641px]:gap-[24px_12px] max-[401px]:grid-cols-1 min-[641px]:max-[951px]:grid-cols-3 min-[641px]:max-[951px]:gap-[24px_16px]">
         {teams.map((team) => (
-          <article className="min-w-0" key={team.name}>
+          <article className="relative min-w-0" key={team.name}>
             <div className="relative aspect-[1.5]">
               <Image
                 className="object-cover"
@@ -35,8 +36,13 @@ export default function HomeTeams() {
               />
             </div>
             <h3 className="mt-[5px] text-[length:clamp(14px,_1.85vw,_28px)] leading-none font-bold tracking-[-0.075em] whitespace-nowrap uppercase max-[641px]:text-[length:15px] max-[641px]:whitespace-normal max-[401px]:text-[length:20px] min-[641px]:max-[951px]:text-[length:18px] min-[641px]:max-[951px]:whitespace-normal">
-              {team.name}
-              <LinkArrow />
+              <Link
+                href={`/teams#${team.sectionId}`}
+                className="after:absolute after:inset-0"
+              >
+                {team.name}
+                <LinkArrow />
+              </Link>
             </h3>
             <p className="text-[length:clamp(10px,_1.15vw,_17px)] leading-none font-bold tracking-[-0.045em] max-[641px]:text-[length:12px] max-[641px]:leading-[1.2] min-[641px]:max-[951px]:text-[length:13px] min-[641px]:max-[951px]:leading-[1.2]">
               {team.description}
@@ -72,13 +78,13 @@ export default function HomeTeams() {
           </div>
         ))}
       </div>
-      <a
+      <Link
         className="text-heading mx-auto mt-2 mb-0 block w-fit leading-[1.15] font-bold tracking-[-0.06em] uppercase max-[641px]:mt-3.5"
-        href="#join"
+        href="/join"
       >
         Join us
         <LinkArrow />
-      </a>
+      </Link>
     </section>
   );
 }

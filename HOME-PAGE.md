@@ -28,7 +28,7 @@ The page fills the viewport at every width, including monitors wider than the or
 
 Arial is a system font rather than a Google Fonts family. `--font-arial` uses Arial with Helvetica and sans-serif fallbacks. All palette values remain in the Tailwind `@theme` in `globals.css`. Layout, typography, responsive states, decorations, and accessibility styles use Tailwind utilities directly in the components. There is no component stylesheet or styles folder. The events mascot uses `-scale-x-100` to mirror the image horizontally.
 
-The BCOE Match Challenge feature sits directly below About, using `HomeFundraiser.tsx`, the supplied launch preparation photo, and the copy from the latest screenshot. Its November 7 matching deadline is distinct from the November 9 event end date. About and Teams use the supplied white contour assets, and Discord links use a shared Discord SVG icon.
+The BCOE Match Challenge feature is currently off the home page. `HomeFundraiser.tsx` is kept for future use and can be rendered again in `src/app/page.tsx` below the hero. It uses the supplied launch preparation photo, and the copy from the latest screenshot. Its November 7 matching deadline is distinct from the November 9 event end date. About and Teams use the supplied white contour assets, and Discord links use a shared Discord SVG icon.
 
 ## Known placeholders and differences
 
