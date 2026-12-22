@@ -2,6 +2,7 @@ import "./globals.css";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import InitialPageLoad from "@/components/layout/InitialPageLoad";
+import NewsletterPopup from "@/components/NewsletterPopup";
 import { ReactQueryClientProvider } from "@/utils/react-query";
 
 export const metadata = {
@@ -22,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps) {
     >
       <body className="bg-hsp-charcoal font-arial text-hsp-cream [&_a:focus-visible]:outline-hsp-orange [&_button:focus-visible]:outline-hsp-orange [&_a:focus-visible]:outline-[3px] [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-solid [&_a:hover]:underline [&_a:hover]:underline-offset-4 [&_button:focus-visible]:outline-[3px] [&_button:focus-visible]:outline-offset-4 [&_button:focus-visible]:outline-solid">
         <ReactQueryClientProvider>
-          <InitialPageLoad />
+          <InitialPageLoad>
+            <NewsletterPopup />
+          </InitialPageLoad>
           <div id="site-content" className="w-full min-w-0">
             <a
               className="bg-hsp-cream text-hsp-charcoal fixed top-[-100px] left-5 z-100 p-3 focus:top-3"
