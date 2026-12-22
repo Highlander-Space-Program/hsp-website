@@ -6,7 +6,7 @@ export default function UnderDevelopmentPage({ title }: { title: string }) {
   return (
     <section
       aria-labelledby="page-heading"
-      className="relative isolate flex min-h-[65svh] flex-col items-center justify-center overflow-hidden px-6 py-20 text-center"
+      className="relative isolate flex grow flex-col items-center justify-center overflow-hidden px-6 py-20 text-center"
     >
       <div
         aria-hidden="true"

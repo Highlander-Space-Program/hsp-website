@@ -3,6 +3,8 @@ import Image from "next/image";
 import CommunityLink from "./CommunityLink";
 import { communityLinks } from "@/data/home";
 
+// Not on the home page right now. To bring it back, render it in
+// src/app/page.tsx below HomeHero.
 export default function HomeFundraiser() {
   return (
     <section
