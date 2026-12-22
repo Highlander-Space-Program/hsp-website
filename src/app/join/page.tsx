@@ -54,7 +54,7 @@ export default function Page() {
       </div>
       <div className="relative max-sm:aspect-[4/1]">
         <Image
-          src="/images/joinus/oddgrid-4821-16x9 (3).png"
+          src="/images/joinus/webp (3).webp"
           alt=""
           fill
           sizes="(max-width: 639px) 100vw, 50vw"
